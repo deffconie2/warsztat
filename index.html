@@ -1,18 +1,385 @@
-<!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LLM URW 2: Workshop — dema</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Cztery pory roku</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <style>
-body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#F4F3F0;color:#1A1A1A}
-main{max-width:760px;margin:0 auto;padding:64px 24px}
-h1{font-size:40px;margin:0 0 8px}p{color:#55524c;margin:0 0 32px}
-a{display:block;padding:20px 24px;margin:0 0 12px;background:#fff;border:1px solid #DCD9D2;border-left:6px solid #DA291C;border-radius:12px;color:#1A1A1A;text-decoration:none;font-size:22px;font-weight:600}
-a:hover{border-left-color:#990000}
-span{display:block;font-size:16px;font-weight:400;color:#6E6B64;margin-top:4px}
-</style></head><body><main>
-<h1>LLM URW 2: Workshop</h1><p>Dema pokazywane na warsztacie.</p>
-<a href="runner/">Wroclavia Runner<span>Gra zrobiona z opisu (vibe coding)</span></a>
-<a href="wilenska/">Galeria Wileńska — cztery pory roku<span>Animacja z paskiem do zmiany pory roku</span></a>
-<a href="drzewo/">Drzewo genealogiczne<span>Wyobraźnia: projekt prywatny</span></a>
-<a href="mieszkanie/">Mieszkanie 3D<span>Rezerwa</span></a>
-<a href="https://deffconie2.github.io/tablica-odpraw-wroclavia/">Tablica odpraw<span>Osobne repozytorium</span></a>
-</main></body></html>
+  :root {
+    --bg: #0d0f12;
+    --panel: #15181d;
+    --ink: #f2f0ea;
+    --ink-2: #a9adb5;
+    --ink-3: #6b707a;
+    --track: #262a31;
+    --ring: #ffffff;
+
+    --c-przedwiosnie: #a8d17a;
+    --c-wiosna: #f3a6c4;
+    --c-lato: #3fb06a;
+    --c-jesien: #ee8a2e;
+    --c-zima: #5b7fd6;
+
+    --radius: 14px;
+    color-scheme: dark;
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  html { background: var(--bg); }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.4 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex; align-items: center; justify-content: center;
+    padding-block: 16px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  .app {
+    width: min(100%, calc(100vh - 260px), 1080px);
+    min-width: min(100%, 320px);
+    display: flex; flex-direction: column; gap: 18px;
+  }
+
+  /* ---------- stage ---------- */
+  .stage {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 30px 80px -30px rgba(0,0,0,.6);
+    cursor: pointer;
+  }
+  .stage video { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .bigplay {
+    position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%;
+    display: grid; place-items: center; color: #fff;
+    background: rgba(10,12,15,.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    opacity: 0; transform: scale(.9); transition: opacity .25s var(--ease), transform .25s var(--ease);
+    pointer-events: none;
+  }
+  .paused .bigplay { opacity: 1; transform: scale(1); }
+
+  /* ---------- controls ---------- */
+  .controls {
+    position: relative; display: flex; flex-direction: column; gap: 10px;
+    padding: 14px 0 10px; margin-top: -14px;          /* larger, easy-to-find hover zone */
+    opacity: .12; filter: saturate(.4);
+    transition: opacity .45s var(--ease) .6s, filter .45s var(--ease) .6s;  /* fade out after a short pause */
+  }
+  .controls:hover, .controls:focus-within, .controls.active {
+    opacity: 1; filter: none;
+    transition: opacity .2s var(--ease), filter .2s var(--ease);
+  }
+  @media (hover: none) { .controls { opacity: .55; } }
+  .row { display: flex; align-items: center; gap: 14px; }
+  .btn {
+    flex: none; width: 44px; height: 44px; border-radius: 50%;
+    border: 1.5px solid color-mix(in srgb, var(--ink) 25%, transparent);
+    background: transparent; color: var(--ink);
+    display: grid; place-items: center; cursor: pointer;
+    transition: border-color .2s, background .2s;
+  }
+  .btn:hover { border-color: var(--ink); }
+  .btn:focus-visible { outline: 2px solid var(--season, var(--ink)); outline-offset: 3px; }
+  .btn svg { width: 18px; height: 18px; }
+  .btn .i-pause { display: none; }
+  .btn.is-playing .i-play { display: none; }
+  .btn.is-playing .i-pause { display: block; }
+  .stage.scrubbing .bigplay { opacity: 0; }
+  .time { flex: none; font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: 13px; min-width: 86px; text-align: right; }
+
+  /* ---------- scrubber ---------- */
+  .scrub {
+    position: relative; flex: 1; height: 44px; cursor: pointer; touch-action: none;
+    outline: none;
+  }
+  .rail {
+    position: absolute; left: 0; right: 0; top: 50%; height: 8px; transform: translateY(-50%);
+    border-radius: 999px; overflow: hidden;
+    background: var(--track);
+  }
+  .bands { position: absolute; inset: 0; }
+  .dim { position: absolute; top: 0; bottom: 0; right: 0; background: color-mix(in srgb, var(--bg) 48%, transparent); }
+  .ticks { position: absolute; inset: 0; pointer-events: none; }
+  .ticks i { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--bg); opacity: .9; }
+
+  .thumb {
+    position: absolute; top: 50%; left: 0;
+    width: 26px; height: 26px; margin: -13px 0 0 -13px;
+    border-radius: 50%;
+    border: 3px solid var(--ring);
+    background: transparent;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 4px 14px rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.25);
+    transition: width .15s var(--ease), height .15s var(--ease), margin .15s var(--ease), border-color .3s var(--ease);
+    pointer-events: none;
+  }
+  .scrub:hover .thumb, .scrub.dragging .thumb { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
+  .scrub:focus-visible .thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--season, #fff) 55%, transparent), 0 4px 14px rgba(0,0,0,.35); }
+
+  .tip {
+    position: absolute; bottom: 100%; left: 0; transform: translateX(-50%);
+    margin-bottom: 4px; padding: 5px 9px; border-radius: 8px;
+    background: var(--panel); color: var(--ink); font-size: 12px; white-space: nowrap;
+    box-shadow: 0 6px 20px rgba(0,0,0,.25);
+    opacity: 0; transition: opacity .15s; pointer-events: none;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .tip .sw { width: 8px; height: 8px; border-radius: 50%; }
+  .tip .t { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .scrub.hovering .tip { opacity: 1; }
+
+  /* ---------- season legend ---------- */
+  .legend { position: relative; height: 40px; }
+  .legend button {
+    position: absolute; top: 0; transform: translateX(-50%);
+    background: none; border: 0; padding: 4px 6px; border-radius: 8px;
+    color: var(--ink-3); font: inherit; font-size: 12.5px; font-weight: 500; letter-spacing: .02em;
+    cursor: pointer; white-space: nowrap;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    transition: color .25s var(--ease);
+  }
+  .legend button::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c);
+    transition: transform .25s var(--ease);
+  }
+  .legend button:hover { color: var(--ink-2); }
+  .legend button.on { color: var(--ink); }
+  .legend button.on::before { transform: scale(1.6); }
+  .legend button:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+
+  .note { text-align: center; color: var(--ink-3); font-size: 11.5px; letter-spacing: .03em; opacity: .7; }
+  .hint { text-align: center; color: var(--ink-3); font-size: 12px; }
+  .hint kbd { font: inherit; font-size: 11px; padding: 1px 6px; border-radius: 5px; border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
+
+  .legend button.dot-only span { display: none; }
+  @media (max-width: 560px) {
+    .legend { height: 44px; }
+    .legend button { font-size: 11px; padding: 4px 2px; }
+    .legend button.short-hide span { display: none; }
+    .time { min-width: 0; }
+    .hint { display: none; }
+    .app { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<main class="app" id="app">
+  <div class="stage paused" id="stage">
+    <video id="v" src="pory-roku.mp4" poster="poster.jpg" playsinline muted loop preload="auto"></video>
+    <div class="bigplay" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="row">
+      <button class="btn" id="play" aria-label="Odtwórz">
+        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>
+      </button>
+
+      <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="Pozycja w animacji" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="rail">
+          <div class="bands" id="bands"></div>
+          <div class="dim" id="dim"></div>
+          <div class="ticks" id="ticks"></div>
+        </div>
+        <div class="thumb" id="thumb"></div>
+        <div class="tip" id="tip"><span class="sw" id="tipSw"></span><span id="tipName"></span><span class="t" id="tipTime"></span></div>
+      </div>
+
+      <div class="time" id="time">0:00 / 0:28</div>
+    </div>
+
+    <div class="legend" id="legend"></div>
+
+    <div class="hint">
+      <kbd>Spacja</kbd> start/pauza · <kbd>←</kbd> <kbd>→</kbd> ±1 s · <kbd>,</kbd> <kbd>.</kbd> klatka · <kbd>1</kbd>–<kbd>6</kbd> pora roku
+    </div>
+  </div>
+  <p class="note">Wizualizacja wygenerowana przez AI z jednego zdjęcia</p>
+</main>
+
+<script>
+(() => {
+  // Season ranges in seconds, matched to the rendered film (27.67 s).
+  const SEASONS = [
+    { key: 'przedwiosnie', name: 'Przedwiośnie',       start: 0.0,  end: 1.8  },
+    { key: 'wiosna',       name: 'Wiosna',             start: 1.8,  end: 6.5  },
+    { key: 'lato',         name: 'Lato',               start: 6.5,  end: 11.8 },
+    { key: 'jesien',       name: 'Jesień',             start: 11.8, end: 17.4 },
+    { key: 'zima',         name: 'Zima',               start: 17.4, end: 24.2 },
+    { key: 'przedwiosnie', name: 'Przedwiośnie',       start: 24.2, end: 27.67 },
+  ];
+  const FPS = 24;
+
+  const $ = id => document.getElementById(id);
+  const v = $('v'), stage = $('stage'), scrub = $('scrub'), thumb = $('thumb'), dim = $('dim');
+  const bands = $('bands'), ticks = $('ticks'), legend = $('legend');
+  const tip = $('tip'), tipSw = $('tipSw'), tipName = $('tipName'), tipTime = $('tipTime');
+  const timeEl = $('time'), playBtn = $('play');
+
+  const css = getComputedStyle(document.documentElement);
+  const color = k => css.getPropertyValue('--c-' + k).trim();
+
+  let D = SEASONS[SEASONS.length - 1].end;
+
+  const fmt = s => { s = Math.max(0, s); const m = Math.floor(s / 60); return m + ':' + String(Math.floor(s % 60)).padStart(2, '0'); };
+  const seasonAt = t => SEASONS.find(s => t >= s.start && t < s.end) || SEASONS[SEASONS.length - 1];
+
+  function buildTrack() {
+    // colour bands with soft blends at the season borders
+    const stops = [];
+    SEASONS.forEach((s, i) => {
+      const a = s.start / D * 100, b = s.end / D * 100, blend = Math.min(2.2, (b - a) / 4);
+      stops.push(`${color(s.key)} ${i === 0 ? a : a + blend}%`, `${color(s.key)} ${i === SEASONS.length - 1 ? b : b - blend}%`);
+    });
+    bands.style.background = `linear-gradient(90deg, ${stops.join(', ')})`;
+
+    ticks.innerHTML = '';
+    legend.innerHTML = '';
+    SEASONS.forEach((s, i) => {
+      if (i > 0) { const t = document.createElement('i'); t.style.left = (s.start / D * 100) + '%'; ticks.appendChild(t); }
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.style.left = ((s.start + s.end) / 2 / D * 100) + '%';
+      b.style.setProperty('--c', color(s.key));
+      b.innerHTML = `<span>${s.name}</span>`;
+      if (s.end - s.start < 2.5) b.classList.add('dot-only'); else if (s.end - s.start < 4) b.classList.add('short-hide');
+      b.title = `${s.name} · ${fmt(s.start)}`;
+      b.addEventListener('click', () => { seek(s.start + 0.05); });
+      legend.appendChild(b);
+    });
+  }
+
+  // ---- seeking: coalesce rapid requests so dragging stays smooth ----
+  let pendingSeek = null, seeking = false, shownTime = 0;
+  function seek(t) {
+    t = Math.min(Math.max(0, t), D - 1 / FPS);
+    shownTime = t;
+    render(t);
+    if (seeking) { pendingSeek = t; return; }
+    seeking = true;
+    if (typeof v.fastSeek === 'function' && dragging) v.fastSeek(t); else v.currentTime = t;
+  }
+  v.addEventListener('seeked', () => {
+    seeking = false;
+    if (pendingSeek !== null) { const t = pendingSeek; pendingSeek = null; seek(t); }
+  });
+
+  let lastSeasonIdx = -1;
+  function render(t) {
+    const p = Math.min(1, t / D) * 100;
+    thumb.style.left = p + '%';
+    dim.style.left = p + '%';
+    scrub.setAttribute('aria-valuenow', p.toFixed(0));
+    scrub.setAttribute('aria-valuetext', `${seasonAt(t).name}, ${fmt(t)}`);
+    timeEl.textContent = `${fmt(t)} / ${fmt(D)}`;
+
+    const s = seasonAt(t), idx = SEASONS.indexOf(s);
+    if (idx !== lastSeasonIdx) {
+      lastSeasonIdx = idx;
+      document.documentElement.style.setProperty('--season', color(s.key));
+      [...legend.children].forEach((b, i) => b.classList.toggle('on', i === idx));
+    }
+  }
+
+  // ---- playback ----
+  function setPlaying(on) {
+    if (on) v.play(); else v.pause();
+  }
+  function syncPlayUi() {
+    const paused = v.paused;
+    stage.classList.toggle('paused', paused);
+    playBtn.classList.toggle('is-playing', !paused);
+    playBtn.setAttribute('aria-label', paused ? 'Odtwórz' : 'Pauza');
+  }
+  v.addEventListener('play', syncPlayUi);
+  v.addEventListener('pause', syncPlayUi);
+  playBtn.addEventListener('click', () => setPlaying(v.paused));
+  stage.addEventListener('click', () => setPlaying(v.paused));
+
+  function tick() {
+    if (!v.paused && !dragging && !seeking) { shownTime = v.currentTime; render(shownTime); }
+    requestAnimationFrame(tick);
+  }
+
+  v.addEventListener('loadedmetadata', () => {
+    if (isFinite(v.duration) && v.duration > 0) {
+      const scale = v.duration / D;
+      SEASONS.forEach(s => { s.start *= scale; s.end *= scale; });
+      D = v.duration;
+      buildTrack();
+      render(v.currentTime);
+    }
+  });
+
+  // ---- pointer scrubbing ----
+  let dragging = false, wasPlaying = false;
+  const tAt = e => { const r = scrub.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * D; };
+
+  scrub.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    dragging = true; wasPlaying = !v.paused;
+    v.pause();
+    scrub.classList.add('dragging'); stage.classList.add('scrubbing'); scrub.closest('.controls').classList.add('active');
+    scrub.setPointerCapture(e.pointerId);
+    seek(tAt(e));
+    e.preventDefault();
+  });
+  scrub.addEventListener('pointermove', e => {
+    const t = tAt(e), r = scrub.getBoundingClientRect();
+    const s = seasonAt(t);
+    tip.style.left = Math.min(r.width - 40, Math.max(40, e.clientX - r.left)) + 'px';
+    tipSw.style.background = color(s.key);
+    tipName.textContent = s.name;
+    tipTime.textContent = fmt(t);
+    if (dragging) seek(t);
+  });
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    scrub.classList.remove('dragging'); stage.classList.remove('scrubbing'); scrub.closest('.controls').classList.remove('active');
+    if (wasPlaying) v.play();
+  };
+  scrub.addEventListener('pointerup', endDrag);
+  scrub.addEventListener('pointercancel', endDrag);
+  scrub.addEventListener('pointerenter', () => scrub.classList.add('hovering'));
+  scrub.addEventListener('pointerleave', () => scrub.classList.remove('hovering'));
+
+  // ---- keyboard ----
+  const cur = () => (dragging || seeking || v.paused) ? shownTime : v.currentTime;
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+    const k = e.key;
+    if (k === ' ' || k === 'k') { setPlaying(v.paused); e.preventDefault(); }
+    else if (k === 'ArrowRight') { seek(cur() + (e.shiftKey ? 5 : 1)); e.preventDefault(); }
+    else if (k === 'ArrowLeft')  { seek(cur() - (e.shiftKey ? 5 : 1)); e.preventDefault(); }
+    else if (k === '.') { v.pause(); seek(cur() + 1 / FPS); }
+    else if (k === ',') { v.pause(); seek(cur() - 1 / FPS); }
+    else if (k === 'Home') { seek(0); e.preventDefault(); }
+    else if (k === 'End') { seek(D); e.preventDefault(); }
+    else if (/^[1-6]$/.test(k)) { const s = SEASONS[+k - 1]; if (s) seek(s.start + 0.05); }
+    else if (k === 'f') { try { const r = (stage.requestFullscreen || stage.webkitRequestFullscreen)?.call(stage); if (r && r.catch) r.catch(() => {}); } catch (_) {} }
+  });
+
+  function alignLegend() {
+    legend.style.marginLeft = scrub.offsetLeft + 'px';
+    legend.style.width = scrub.offsetWidth + 'px';
+  }
+  new ResizeObserver(alignLegend).observe(scrub);
+
+  buildTrack();
+  alignLegend();
+  render(0);
+  syncPlayUi();
+  requestAnimationFrame(tick);
+  // autoplay muted; if the browser blocks it, the big play button stays visible
+  v.play().catch(() => {});
+})();
+</script>
+
+</body></html>
