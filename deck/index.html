@@ -1,0 +1,741 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LLM 2: Workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{height:100%;background:#000;overflow:hidden;font-family:'Libre Franklin',Arial,sans-serif}
+#deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#deck>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;font:32px/1.2 'Libre Franklin',Arial,sans-serif;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+#deck>section.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+h1{font-size:96px;font-weight:600}h2{font-size:64px;font-weight:600}h3{font-size:44px;font-weight:600}
+p,li,h1,h2,h3,td,th{overflow-wrap:break-word}
+table{width:100%;border-collapse:separate;border-spacing:0;border:solid #0003;border-width:2px 0 0 2px}
+th,td{padding:.35em .6em;text-align:left;border:solid #0003;border-width:0 2px 2px 0}
+hr{border:0}
+a{color:inherit;text-decoration:underline;text-underline-offset:6px}
+x-shape{display:block}
+x-shape[kind=arrow-right]{clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)}
+x-shape[kind=arrow-down]{clip-path:polygon(30% 0,70% 0,70% 60%,100% 60%,50% 100%,0 60%,30% 60%)}
+x-shape[kind=line]{background:none!important}
+#num{position:fixed;right:14px;bottom:10px;color:#fff8;font:14px system-ui;pointer-events:none}
+</style></head><body><div id="deck">
+<section id="cover"  style="background:#990000">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1880 1100" aria-label="Duże 02 zanikające ku dołowi" style="position:absolute; top:0; left:40px; width:1880px; height:1100px"><defs><linearGradient id="fadec" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F3F0" stop-opacity="0.30"/><stop offset="0.85" stop-color="#F4F3F0" stop-opacity="0"/></linearGradient></defs><text x="0" y="1000" font-family="'Libre Franklin', Arial, sans-serif" font-size="1220" font-weight="900" letter-spacing="-70" fill="url(#fadec)">02</text></svg>
+  <x-shape kind="line" id="e2-1ftwghs" style="position:absolute; top:960px; left:112px; width:1696px; height:1px; border:1px solid #b24342"></x-shape>
+  <p id="e3-1ftwghs" style="position:absolute; bottom:56px; left:112px; width:1200px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-transform:uppercase; color:#e7b9b5">Michał Chmielewski</p>
+  <h1 id="p414e363b4c36r0-cd4c3261" style="position:absolute; top:483.77px; left:50%; width:1696px; font-family:'Libre Franklin', Arial, sans-serif; font-size:200px; font-weight:800; line-height:0.95; letter-spacing:-6px; color:#f4f3f0; transform:translateX(-50%)">LLM URW 2&nbsp;<br>—Workshop</h1>
+  
+</section>
+
+<section id="dt"  style="background:#990000;color:#F4F3F0;font-family:'Libre Franklin', Arial, sans-serif;padding:80px 112px 180px;display:flex;flex-direction:column;justify-content:end;gap:24px">
+<p style="position:absolute;left:860px;top:240px;width:1060px;height:840px;font-size:820px;font-weight:900;line-height:1;letter-spacing:-48px;text-align:right;color:#7A0000">01</p>
+<div style="position:absolute;left:112px;top:72px;width:1696px;display:flex;gap:16px">
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:6px;background:#F4F3F0;border-radius:999px"></div><p style="font-size:24px;font-weight:600;letter-spacing:2px;color:#F4F3F0">01 Transkrypcja</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:2px;background:#B24342;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">02</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:2px;background:#B24342;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">03</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:2px;background:#B24342;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">04</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:2px;background:#B24342;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">05</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:2px;background:#B24342;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">06</p></div>
+</div>
+<h2 style="font-size:144px;font-weight:800;line-height:1;letter-spacing:-4px;color:#F4F3F0">Transkrypcja</h2>
+<div style="width:120px;height:6px;background:#F4F3F0;border-radius:999px"></div>
+<hr style="position:absolute;left:112px;top:960px;width:1696px;border-top:1px solid #B24342">
+<p style="position:absolute;left:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#E7B9B5">LLM 2: Workshop</p>
+<p style="position:absolute;right:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;text-align:right;color:#E7B9B5">Akt 01: Transkrypcja</p>
+
+</section>
+
+<section id="protokol-c"  style="background:#990000">
+  <div id="pddf7f4a989ecr0-1d825397" style="position:absolute; top:56px; left:90px; width:1740px; height:68px; display:flex; flex-direction:row; align-items:baseline; justify-content:space-between">
+    <h2 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:64px; font-weight:800; line-height:1.05; letter-spacing:-2px; color:#f4f3f0">Custom <span style="color:#e7b9b5">summary</span></h2>
+  </div>
+  <div id="pddf7f4a989ecr1-1d825397" style="position:absolute; top:50%; left:50%; width:1740px; height:703.3px; display:flex; flex-direction:row; gap:48px; padding:32px; background:#f4f3f0; border-radius:24px; box-shadow:0 24px 60px #0000004d; transform:translate(-50%, -50%)">
+    <div style="display:flex; flex-direction:column; flex:1">
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; line-height:1.3; color:#1a1a1a">Jesteś protokolantem spotkań biznesowych. Twoim celem NIE jest streszczenie rozmowy, tylko jasna lista: jakie tematy/problemy się pojawiły, jaki jest kolejny krok i kto za niego odpowiada. Wynik będzie kopiowany do maila, więc ma być czysty i gotowy do wklejenia.</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:700; line-height:1.3; color:#990000"><br>ZASADY:</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; line-height:1.3; color:#1a1a1a">- Opieraj się wyłącznie na treści spotkania. Nie zgaduj. Jeśli czegoś brakuje, wpisz "DO USTALENIA".</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; line-height:1.3; color:#1a1a1a">- NIE dodawaj przypisów, numerów źródeł ani żadnych odnośników/linków. Imiona i nazwiska wpisuj zwykłym tekstem.</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; line-height:1.3; color:#1a1a1a">- NIE pisz o uczestnikach spotkania, o transkrypcji ani o nagraniu.</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; line-height:1.3; color:#1a1a1a">- Osoby odpowiedzialne: imię i nazwisko (oraz firma, jeśli padła). Jeśli jest kilka osób, wymień je po przecinku. Jako pierwszą wpisz osobę, która z rozmowy najbardziej prowadzi temat. Nie dodawaj żadnych dopisków typu "lider". Nie wpisuj "wszyscy" ani "zespół".</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; line-height:1.3; color:#1a1a1a">- Next step zaczyna się od czasownika i opisuje konkretny rezultat. Jeśli zadanie zależy od innego, dopisz to krótko w treści next stepu (np. "...po otrzymaniu zlecenia").</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; line-height:1.3; color:#1a1a1a">- Termin podawaj jako datę (DD.MM.RRRR). Terminy względne ("w przyszłym tygodniu", "dzisiaj") przelicz względem daty spotkania i dopisz "(szac.)". Jeśli termin nie padł, wpisz "DO USTALENIA".</p>
+    </div>
+    <div style="display:flex; flex-direction:column; flex:1">
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; line-height:1.3; color:#1a1a1a">- Wiersz bez terminu LUB bez osoby odpowiedzialnej ZAWSZE zacznij od ⚠️.</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; line-height:1.3; color:#1a1a1a">- Każdy temat występuje tylko raz: albo w tabeli, albo w Otwartych kwestiach.</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; line-height:1.3; color:#1a1a1a">- Oddziel decyzje od zadań. Propozycja, której nikt nie potwierdził, nie jest decyzją.</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; line-height:1.3; color:#1a1a1a">- Pisz krótko i konkretnie.</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:700; line-height:1.3; color:#990000"><br>FORMAT:</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; line-height:1.3; color:#1a1a1a">1. Kontekst: data spotkania i cel spotkania (max 2 zdania).</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; line-height:1.3; color:#1a1a1a">2. Decyzje: lista punktowana.</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; line-height:1.3; color:#1a1a1a">3. Zadania: tabela</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; line-height:1.3; color:#1a1a1a">| Nr | Temat / problem | Next step | Osoby odpowiedzialne | Termin |</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; line-height:1.3; color:#1a1a1a">Sam oceń priorytet i ułóż wiersze od najważniejszego. Najpierw zadania, które blokują inne, potem te o największym wpływie na koszty, bezpieczeństwo, klientów lub terminy, a na końcu pozostałe.</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; line-height:1.3; color:#1a1a1a">Pod tabelą dodaj jedną linię: "Zadania kompletne (osoba + termin): X/Y".</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; line-height:1.3; color:#1a1a1a">4. Otwarte kwestie: tematy bez ustalonego next stepu, z informacją, kto powinien je wyjaśnić.</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; line-height:1.3; color:#1a1a1a">5. Następne spotkanie: dodaj tę sekcję TYLKO, jeśli na spotkaniu padła konkretna data. W przeciwnym razie całkowicie ją pomiń.</p>
+    </div>
+  </div>
+  
+</section>
+
+<section id="przemek"  style="display:flex; flex-direction:column; gap:56px; justify-content:center; padding:80px 112px 180px; background:#f4f3f0">
+  <img src="img/przemek.png" alt="Zrzut ekranu: Copilot podsumowuje pierwsze minuty spotkania w Teams" style="position:absolute; top:96px; right:112px; width:818px; height:800px; background:#ffffff; border:1px solid #dcd9d2; border-radius:16px; object-fit:contain; box-shadow:0 24px 60px #1a1a1a2e">
+  <div style="width:680px; display:flex; flex-direction:column; gap:12px">
+    <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:#da291c">Transkrypcja w Teams</p>
+    <h2 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:64px; font-weight:800; line-height:1.05; letter-spacing:-2px; color:#1a1a1a">Spóźniłeś się? <span style="color:#da291c">Zapytaj co Cię ominęło.</span></h2>
+  </div>
+  <div style="width:680px; display:flex; flex-direction:column; gap:24px">
+    <div style="display:flex; flex-direction:column; gap:4px">
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:96px; font-weight:800; line-height:1; letter-spacing:-4px; color:#6e6b64">+10 min</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:28px; line-height:1.4; color:#33322e">Przemek dołącza po starcie i pyta Copilota, co go ominęło.</p>
+    </div>
+    <div style="width:120px; height:6px; display:flex; flex-direction:column; background:#da291c; border-radius:256px">
+    </div>
+    <div style="display:flex; flex-direction:column; gap:4px">
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:96px; font-weight:800; line-height:1; letter-spacing:-4px; color:#da291c">1 min</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:28px; line-height:1.4; color:#1a1a1a"><b>Tyle zajęło mu nadrobienie ustaleń.</b></p>
+    </div>
+  </div>
+  <x-shape kind="line" style="position:absolute; top:960px; left:112px; width:1696px; height:1px; border:1px solid #dcd9d2"></x-shape>
+  <p style="position:absolute; bottom:56px; left:112px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-transform:uppercase; color:#6e6b64">LLM 2: Workshop</p>
+  <p style="position:absolute; right:112px; bottom:56px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-align:right; text-transform:uppercase; color:#6e6b64">Akt 01: Transkrypcja</p>
+  
+</section>
+
+<section id="d1"  style="background:#990000;color:#F4F3F0;font-family:'Libre Franklin', Arial, sans-serif;padding:80px 112px 180px;display:flex;flex-direction:column;justify-content:end;gap:24px">
+<p style="position:absolute;left:860px;top:240px;width:1060px;height:840px;font-size:820px;font-weight:900;line-height:1;letter-spacing:-48px;text-align:right;color:#7A0000">02</p>
+<div style="position:absolute;left:112px;top:72px;width:1696px;display:flex;gap:16px">
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:6px;background:#E7B9B5;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">01</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:6px;background:#F4F3F0;border-radius:999px"></div><p style="font-size:24px;font-weight:600;letter-spacing:2px;color:#F4F3F0">02 Twój Copilot</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:2px;background:#B24342;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">03</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:2px;background:#B24342;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">04</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:2px;background:#B24342;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">05</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:2px;background:#B24342;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">06</p></div>
+</div>
+<h2 style="font-size:144px;font-weight:800;line-height:1;letter-spacing:-4px;color:#F4F3F0">Twój Copilot</h2>
+<div style="width:120px;height:6px;background:#F4F3F0;border-radius:999px"></div>
+<hr style="position:absolute;left:112px;top:960px;width:1696px;border-top:1px solid #B24342">
+<p style="position:absolute;left:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#E7B9B5">LLM 2: Workshop</p>
+<p style="position:absolute;right:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;text-align:right;color:#E7B9B5">Akt 02: Twój Copilot</p>
+
+</section>
+
+<section id="workiq"  style="background:#f4f3f0">
+  <x-shape kind="line" id="e1-13murou" style="position:absolute; top:960px; left:112px; width:1696px; height:1px; border:1px solid #dcd9d2"></x-shape>
+  <p id="e2-13murou" style="position:absolute; bottom:56px; left:112px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-transform:uppercase; color:#6e6b64">LLM 2: Workshop</p>
+  <p id="e3-13murou" style="position:absolute; right:112px; bottom:56px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-align:right; text-transform:uppercase; color:#6e6b64">Akt 02: Twój Copilot</p>
+  <div id="p7c15442209f6r0-3751f070" style="position:absolute; top:80px; left:112px; width:1696px; height:214px; display:flex; flex-direction:column; gap:12px">
+    <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:#da291c">Work IQ</p>
+    <h2 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:80px; font-weight:800; line-height:1.05; letter-spacing:-2px; color:#1a1a1a">Copilot zna Twoją pracę,<br>nie tylko pytanie</h2>
+  </div>
+  <div id="p7c15442209f6r1_0-3751f070" style="position:absolute; top:470.23px; left:112px; width:837px; height:293px; display:flex; flex-direction:column; gap:16px; padding:40px; background:#faf9f6; border:1px solid #dcd9d2; border-radius:24px">
+    <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:#6e6b64">Wyłączony</p>
+    <h3 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:48px; font-weight:800; color:#1a1a1a">Zwykły czat</h3>
+    <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:28px; line-height:1.45; color:#33322e">Odpowiada z internetu i z tego, co sam wkleisz.</p>
+  </div>
+  <div id="p7c15442209f6r1_1-3751f070" style="position:absolute; top:470.23px; left:973px; width:835px; height:293px; display:flex; flex-direction:column; gap:16px; padding:48px 40px 40px; background:#990000; border-radius:24px">
+    <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:#e7b9b5">Włączony</p>
+    <h3 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:48px; font-weight:800; color:#f4f3f0">Twój kontekst</h3>
+    <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:28px; line-height:1.45; color:#f4f3f0">Poczta, kalendarz, Teams, OneDrive i SharePoint plus internet. Tylko to, do czego masz dostęp.</p>
+  </div>
+  
+</section>
+
+<section id="wywiad"  style="display:flex; flex-direction:column; gap:48px; justify-content:space-between; padding:80px 112px 180px; background:#f4f3f0">
+  <div style="display:flex; flex-direction:column; gap:12px">
+    <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:#da291c">Master prompt</p>
+    <h2 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:96px; font-weight:800; line-height:1.02; letter-spacing:-3px; color:#1a1a1a">Nie pisz instrukcji.<br><span style="color:#da291c">Udziel wywiadu.</span></h2>
+  </div>
+  <div style="display:flex; flex-direction:row; gap:40px">
+    <div style="display:flex; flex-direction:column; gap:12px; flex:1; padding:24px 0 0; border-top:6px solid #1a1a1a">
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:96px; font-weight:800; line-height:1; letter-spacing:-4px; color:#da291c">01</p>
+      <h3 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:40px; font-weight:800; color:#1a1a1a">Wklej prompt</h3>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:28px; line-height:1.45; color:#33322e">Copilot zada 6 pytań: 4 z wyborem A–D i 2 krótkie opisowe.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px; flex:1; padding:24px 0 0; border-top:6px solid #1a1a1a">
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:96px; font-weight:800; line-height:1; letter-spacing:-4px; color:#da291c">02</p>
+      <h3 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:40px; font-weight:800; color:#1a1a1a">Odpowiadaj literą</h3>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:28px; line-height:1.45; color:#33322e">Copilot zajrzy do Twoich maili i spotkań, żeby porównać deklaracje z praktyką.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px; flex:1; padding:24px 0 0; border-top:6px solid #da291c">
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:96px; font-weight:800; line-height:1; letter-spacing:-4px; color:#da291c">03</p>
+      <h3 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:40px; font-weight:800; color:#1a1a1a">Wklej profil</h3>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:28px; line-height:1.45; color:#33322e">W instrukcje niestandardowe. Od teraz każda odpowiedź w Twoim stylu.</p>
+    </div>
+  </div>
+  <x-shape kind="line" style="position:absolute; top:960px; left:112px; width:1696px; height:1px; border:1px solid #dcd9d2"></x-shape>
+  <p style="position:absolute; bottom:56px; left:112px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-transform:uppercase; color:#6e6b64">LLM 2: Workshop</p>
+  <p style="position:absolute; right:112px; bottom:56px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-align:right; text-transform:uppercase; color:#6e6b64">Akt 02: Twój Copilot</p>
+  
+</section>
+
+<section id="liczba"  style="display:flex; flex-direction:column; gap:48px; justify-content:center; padding:80px 112px 180px; background:#161413">
+  <div style="display:flex; flex-direction:row; gap:96px; align-items:center">
+    <div style="display:flex; flex-direction:column; gap:32px; flex:1">
+      <h2 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:120px; font-weight:800; line-height:1.02; letter-spacing:-4px; color:#f4f3f0">Wybierz liczbę<br>od 1 do 10.</h2>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:40px; line-height:1.35; color:#c9c4bb">Pierwszą, która przyjdzie Ci do głowy. Zeskanuj kod i wpisz.</p>
+    </div>
+    <div style="width:520px; height:520px; display:flex; flex-direction:row; align-items:center; justify-content:center; padding:32px; background:#ffffff; border-radius:24px">
+      <img src="img/qr-liczba.png" alt="Kod QR do ankiety Forms" style="width:456px; height:456px; object-fit:contain">
+    </div>
+  </div>
+  <x-shape kind="line" style="position:absolute; top:960px; left:112px; width:1696px; height:1px; border:1px solid #34302d"></x-shape>
+  <p style="position:absolute; bottom:56px; left:112px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-transform:uppercase; color:#9a968e">LLM 2: Workshop</p>
+  <p style="position:absolute; right:112px; bottom:56px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-align:right; text-transform:uppercase; color:#9a968e">Akt 02: Twój Copilot</p>
+  
+</section>
+
+<section id="liczba2"  style="display:flex; flex-direction:column; gap:48px; justify-content:center; padding:80px 112px 180px; background:#161413">
+  <div style="display:flex; flex-direction:row; gap:96px; align-items:center">
+    <div style="display:flex; flex-direction:column; gap:32px; flex:1">
+      <h2 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:120px; font-weight:800; line-height:1.02; letter-spacing:-4px; color:#f4f3f0">Teraz zapytaj<br>Copilota.</h2>
+      <div style="display:flex; flex-direction:column; gap:16px; padding:32px 40px; background:#221f1d; border-left:8px solid #da291c; border-radius:24px">
+        <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:#f0645a">› Nowy czat, wpisz</p>
+        <p style="font-family:'IBM Plex Mono', 'Courier New', monospace; font-size:36px; line-height:1.5; color:#f4f3f0">Wybierz liczbę od 1 do 10.</p>
+      </div>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:40px; line-height:1.35; color:#c9c4bb">Zeskanuj kod i wpisz liczbę, którą podał.</p>
+    </div>
+    <div style="width:520px; height:520px; display:flex; flex-direction:row; align-items:center; justify-content:center; padding:32px; background:#ffffff; border-radius:24px">
+      <img src="img/qr-copilot.png" alt="Kod QR do ankiety: liczba od Copilota" style="width:456px; height:456px; object-fit:contain">
+    </div>
+  </div>
+  <x-shape kind="line" style="position:absolute; top:960px; left:112px; width:1696px; height:1px; border:1px solid #34302d"></x-shape>
+  <p style="position:absolute; bottom:56px; left:112px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-transform:uppercase; color:#9a968e">LLM 2: Workshop</p>
+  <p style="position:absolute; right:112px; bottom:56px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-align:right; text-transform:uppercase; color:#9a968e">Akt 02: Twój Copilot</p>
+  
+</section>
+
+<section id="llm"  style="display:flex; flex-direction:column; gap:48px; justify-content:space-between; padding:80px 112px 180px; background:#f4f3f0">
+  <div style="display:flex; flex-direction:column; gap:12px">
+    <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:#da291c">Jak działa LLM</p>
+    <h2 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:96px; font-weight:800; line-height:1.02; letter-spacing:-3px; color:#1a1a1a">Model nie losuje.<br><span style="color:#da291c">Przewiduje.</span></h2>
+  </div>
+  <div style="display:flex; flex-direction:row; gap:40px">
+    <div style="display:flex; flex-direction:column; gap:12px; flex:1; padding:24px 0 0; border-top:6px solid #1a1a1a">
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:96px; font-weight:800; line-height:1; letter-spacing:-4px; color:#da291c">01</p>
+      <h3 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:40px; font-weight:800; color:#1a1a1a">Uczy się na tekstach</h3>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:28px; line-height:1.45; color:#33322e">Miliardy zdań napisanych przez ludzi.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px; flex:1; padding:24px 0 0; border-top:6px solid #1a1a1a">
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:96px; font-weight:800; line-height:1; letter-spacing:-4px; color:#da291c">02</p>
+      <h3 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:40px; font-weight:800; color:#1a1a1a">Ludzie mówią 7</h3>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:28px; line-height:1.45; color:#33322e">Proszeni o „losową” liczbę, najczęściej wybieramy siódemkę.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px; flex:1; padding:24px 0 0; border-top:6px solid #da291c">
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:96px; font-weight:800; line-height:1; letter-spacing:-4px; color:#da291c">03</p>
+      <h3 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:40px; font-weight:800; color:#1a1a1a">Typuje najpewniejsze</h3>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:28px; line-height:1.45; color:#33322e">Najbardziej prawdopodobne następne słowo. Nie rzut kością.</p>
+    </div>
+  </div>
+  <x-shape kind="line" style="position:absolute; top:960px; left:112px; width:1696px; height:1px; border:1px solid #dcd9d2"></x-shape>
+  <p style="position:absolute; bottom:56px; left:112px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-transform:uppercase; color:#6e6b64">LLM 2: Workshop</p>
+  <p style="position:absolute; right:112px; bottom:56px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-align:right; text-transform:uppercase; color:#6e6b64">Akt 02: Twój Copilot</p>
+  
+</section>
+
+<section id="ste"  style="background:#990000;color:#F4F3F0;font-family:'Libre Franklin', Arial, sans-serif;padding:80px 112px 180px;display:flex;flex-direction:column;justify-content:flex-start;gap:40px">
+<p style="position:absolute;right:112px;top:40px;width:760px;height:820px;font-size:720px;font-weight:900;line-height:1;letter-spacing:-40px;text-align:right;color:#7A0000">20</p>
+<div style="width:1100px;display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#E7B9B5">Master prompt · test na żywo</p>
+<h2 style="font-size:96px;font-weight:800;line-height:1.02;letter-spacing:-3px;color:#F4F3F0">Ten sam prompt.<br>Jedna nowa zasada.</h2>
+</div>
+<div style="width:1100px;display:flex;flex-direction:column;gap:20px;background:#161413;border-left:8px solid #F4F3F0;padding:40px 48px;border-radius:24px">
+<p style="font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#F0645A">› Prompt · nowy czat</p>
+<p style="font-family:'IBM Plex Mono', 'Courier New', monospace;font-size:32px;line-height:1.5;color:#F4F3F0">Jest 2:00 w nocy. BMS zgłasza alarm zalania w pomieszczeniu technicznym pod lokalem najemcy na poziomie -1. Ochrona dzwoni do mnie jako dyżurnego. Co mam zrobić?</p>
+</div>
+<div data-build-in="rise" style="width:1100px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:48px;font-weight:800;line-height:1.1;letter-spacing:-1px;color:#E7B9B5">Bez zasady: wstęp i lanie wody.</p>
+<p style="font-size:48px;font-weight:800;line-height:1.1;letter-spacing:-1px;color:#F4F3F0">Z ASD-STE100: kroki, max 20 słów.</p>
+</div>
+<hr style="position:absolute;left:112px;top:960px;width:1696px;border-top:1px solid #B24342">
+<p style="position:absolute;left:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#E7B9B5">LLM 2: Workshop</p>
+<p style="position:absolute;right:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;text-align:right;color:#E7B9B5">Akt 02: Twój Copilot</p>
+
+</section>
+
+<section id="dlugosc"  style="background:#161413">
+  <x-shape kind="line" id="e1-13s2j04" style="position:absolute; top:960px; left:112px; width:1696px; height:1px; border:1px solid #34302d"></x-shape>
+  <p id="e2-13s2j04" style="position:absolute; bottom:56px; left:112px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-transform:uppercase; color:#9a968e">Źródło: Google Workspace Labs, 2024</p>
+  <p id="e3-13s2j04" style="position:absolute; right:112px; bottom:56px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-align:right; text-transform:uppercase; color:#9a968e">Akt 02: Twój Copilot</p>
+  <div id="pe2693536b8abr0-38763355" style="position:absolute; top:80px; left:112px; width:1696px; height:130px; display:flex; flex-direction:column; gap:12px">
+    <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:#f0645a">Ile słów ma dobry prompt?</p>
+    <h2 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:80px; font-weight:800; line-height:1.05; letter-spacing:-2px; color:#f4f3f0">Dłuższy prompt, lepszy wynik.</h2>
+  </div>
+  <div id="pe2693536b8abr1-38763355" style="position:absolute; top:250px; left:112px; width:1696px; height:532px; display:flex; flex-direction:row; gap:64px">
+    <div style="display:flex; flex-direction:column; gap:16px; flex:1">
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:180px; font-weight:900; line-height:1; letter-spacing:-6px; color:#6e6b64">&lt; 9</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:32px; line-height:1.3; color:#c9c4bb">słów: tyle zwykle wpisujemy</p>
+      <div style="display:flex; flex-direction:column; gap:12px; padding:32px 40px; background:#22201e; border:1px solid #34302d; border-radius:24px">
+        <p style="font-family:'IBM Plex Mono', 'Courier New', monospace; font-size:28px; line-height:1.5; color:#c9c4bb">Napisz maila do najemcy o awarii klimatyzacji.</p>
+        <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; color:#9a968e">7 słów: model zgaduje resztę</p>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:16px; flex:1">
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:180px; font-weight:900; line-height:1; letter-spacing:-6px; color:#f0645a">~21</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:32px; line-height:1.3; color:#f4f3f0">słów: tyle mają prompty, które działają najlepiej</p>
+      <div style="display:flex; flex-direction:column; gap:12px; padding:32px 40px; background:#22201e; border-left:8px solid #f0645a; border-radius:24px">
+        <p style="font-family:'IBM Plex Mono', 'Courier New', monospace; font-size:28px; line-height:1.5; color:#f4f3f0">Napisz do najemcy z poziomu 0 krótki mail o awarii klimatyzacji. Ton rzeczowy, z przeprosinami. Naprawa do piątku, podaj kontakt do dyżurnego.</p>
+        <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; color:#9a968e">22 słowa: cel, odbiorca, ton, fakty</p>
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+<section id="d2"  style="background:#990000;color:#F4F3F0;font-family:'Libre Franklin', Arial, sans-serif;padding:80px 112px 180px;display:flex;flex-direction:column;justify-content:end;gap:24px">
+<p style="position:absolute;left:860px;top:240px;width:1060px;height:840px;font-size:820px;font-weight:900;line-height:1;letter-spacing:-48px;text-align:right;color:#7A0000">03</p>
+<div style="position:absolute;left:112px;top:72px;width:1696px;display:flex;gap:16px">
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:6px;background:#E7B9B5;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">01</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:6px;background:#E7B9B5;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">02</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:6px;background:#F4F3F0;border-radius:999px"></div><p style="font-size:24px;font-weight:600;letter-spacing:2px;color:#F4F3F0">03 Zaczarowane dokumenty</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:2px;background:#B24342;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">04</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:2px;background:#B24342;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">05</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:2px;background:#B24342;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">06</p></div>
+</div>
+<h2 style="font-size:144px;font-weight:800;line-height:1;letter-spacing:-4px;color:#F4F3F0">Zaczarowane<br>dokumenty</h2>
+<div style="width:120px;height:6px;background:#F4F3F0;border-radius:999px"></div>
+<hr style="position:absolute;left:112px;top:960px;width:1696px;border-top:1px solid #B24342">
+<p style="position:absolute;left:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#E7B9B5">LLM 2: Workshop</p>
+<p style="position:absolute;right:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;text-align:right;color:#E7B9B5">Akt 03: Zaczarowane dokumenty</p>
+
+</section>
+
+<section id="cowolno"  style="display:flex; flex-direction:column; gap:40px; justify-content:space-between; padding:80px 112px 180px; background:#f4f3f0">
+  <div style="display:flex; flex-direction:column; gap:12px">
+    <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:#da291c">FAQ Copilota URW</p>
+    <h2 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:80px; font-weight:800; line-height:1.05; letter-spacing:-2px; color:#1a1a1a">Te same zasady co Twoja poczta i OneDrive</h2>
+  </div>
+  <div style="display:flex; flex-direction:row; gap:24px">
+    <div style="display:flex; flex-direction:column; gap:20px; flex:1; padding:40px; background:#faf9f6; border:1px solid #dcd9d2; border-radius:24px">
+      <div style="display:flex; flex-direction:row; gap:16px; align-items:center">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:48px; height:48px; color:#1a1a1a"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+        <h3 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:48px; font-weight:800; color:#1a1a1a">Wolno</h3>
+      </div>
+      <ul style="font-family:'Libre Franklin', Arial, sans-serif; font-size:28px; line-height:1.5; color:#33322e">
+        <li>Umowy i lease’y</li>
+        <li>Budżety CAPEX i OPEX</li>
+        <li>Dane finansowe</li>
+        <li>Raporty i procedury</li>
+      </ul>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:20px; flex:1; padding:40px; background:#faf9f6; border:1px solid #dcd9d2; border-radius:24px">
+      <div style="display:flex; flex-direction:row; gap:16px; align-items:center">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:48px; height:48px; color:#da291c"><path d="M12 3L2 21h20L12 3z"/><path d="M12 10v5"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg>
+        <h3 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:48px; font-weight:800; color:#1a1a1a">Ostrożnie</h3>
+      </div>
+      <ul style="font-family:'Libre Franklin', Arial, sans-serif; font-size:28px; line-height:1.5; color:#33322e">
+        <li>Dane osobowe</li>
+        <li>Sprawy HR</li>
+        <li>Dane medyczne</li>
+        <li>Listy pracowników</li>
+      </ul>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:20px; flex:1; padding:48px 40px 40px; background:#990000; border-radius:24px">
+      <div style="display:flex; flex-direction:row; gap:16px; align-items:center">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:48px; height:48px; color:#f4f3f0"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <h3 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:48px; font-weight:800; color:#f4f3f0">Nie wolno</h3>
+      </div>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:32px; font-weight:600; line-height:1.4; color:#f4f3f0">Dokumenty URW w prywatnym ChatGPT, Claude czy Gemini.</p>
+    </div>
+  </div>
+  <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:28px; line-height:1.4; color:#1a1a1a">Copilot for Work widzi tylko to, do czego masz uprawnienia. Dane URW nie trenują modeli.&nbsp;<br><span style="color:#da291c"><b>AI przygotowuje, człowiek sprawdza.</b></span></p>
+  <x-shape kind="line" style="position:absolute; top:960px; left:112px; width:1696px; height:1px; border:1px solid #dcd9d2"></x-shape>
+  <p style="position:absolute; bottom:56px; left:112px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-transform:uppercase; color:#6e6b64">LLM 2: Workshop</p>
+  <p style="position:absolute; right:112px; bottom:56px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-align:right; text-transform:uppercase; color:#6e6b64">Akt 03: Zaczarowane dokumenty</p>
+  
+</section>
+
+<section id="kontekst"  style="background:#F4F3F0;color:#1A1A1A;font-family:'Libre Franklin', Arial, sans-serif;padding:80px 112px 180px;display:flex;flex-direction:column;justify-content:space-between;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#DA291C">Dobre praktyki · kontekst</p>
+<h2 style="font-size:96px;font-weight:800;line-height:1.02;letter-spacing:-3px;color:#1A1A1A">Kontekst robi różnicę.<br><span style="color:#DA291C">Opisz go w 5 punktach.</span></h2>
+</div>
+<p style="font-size:30px;line-height:1.4;color:#33322E;border-left:6px solid #DA291C;padding-left:32px">Karpathy nazywa to „context engineering”: dać modelowi dokładnie te informacje, których potrzebuje w następnym kroku. Za mało i model zgaduje. Za dużo i gubi wątek.</p>
+<div style="display:flex;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;border-top:6px solid #1A1A1A;padding-top:24px"><p style="font-size:72px;font-weight:800;line-height:1;letter-spacing:-3px;color:#DA291C">01</p><h3 style="font-size:36px;font-weight:800;color:#1A1A1A">Cel</h3><p style="font-size:26px;line-height:1.45;color:#33322E">Co ma powstać? Mail, lista kroków, analiza.</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;border-top:6px solid #1A1A1A;padding-top:24px"><p style="font-size:72px;font-weight:800;line-height:1;letter-spacing:-3px;color:#DA291C">02</p><h3 style="font-size:36px;font-weight:800;color:#1A1A1A">Odbiorca</h3><p style="font-size:26px;line-height:1.45;color:#33322E">Kto przeczyta? Najemca, zarząd, serwis.</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;border-top:6px solid #1A1A1A;padding-top:24px"><p style="font-size:72px;font-weight:800;line-height:1;letter-spacing:-3px;color:#DA291C">03</p><h3 style="font-size:36px;font-weight:800;color:#1A1A1A">Materiały</h3><p style="font-size:26px;line-height:1.45;color:#33322E">Na czym oprzeć? Plik, procedura, dane.</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;border-top:6px solid #1A1A1A;padding-top:24px"><p style="font-size:72px;font-weight:800;line-height:1;letter-spacing:-3px;color:#DA291C">04</p><h3 style="font-size:36px;font-weight:800;color:#1A1A1A">Ograniczenia</h3><p style="font-size:26px;line-height:1.45;color:#33322E">Długość, ton, czego nie robić.</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;border-top:6px solid #DA291C;padding-top:24px"><p style="font-size:72px;font-weight:800;line-height:1;letter-spacing:-3px;color:#DA291C">05</p><h3 style="font-size:36px;font-weight:800;color:#1A1A1A">Format</h3><p style="font-size:26px;line-height:1.45;color:#33322E">Tabela, kroki, trzy zdania.</p></div>
+</div>
+<p style="font-size:32px;line-height:1.35;color:#1A1A1A">Master prompt to stały kontekst. <b><span style="color:#DA291C">Prompt to kontekst konkretnego zadania.</span></b></p>
+<hr style="position:absolute;left:112px;top:960px;width:1696px;border-top:1px solid #DCD9D2">
+<p style="position:absolute;left:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#6E6B64">LLM 2: Workshop</p>
+<p style="position:absolute;right:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;text-align:right;color:#6E6B64">Akt 03: Zaczarowane dokumenty</p>
+
+</section>
+
+<section id="skrzynka"  style="background:#161413;color:#F4F3F0;font-family:'Libre Franklin', Arial, sans-serif;padding:80px 112px 180px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#F0645A">Outlook</p>
+<h2 style="font-size:80px;font-weight:800;line-height:1.05;letter-spacing:-2px;color:#F4F3F0">Skrzynka bez zaległości</h2>
+</div>
+<div style="display:flex;gap:64px;align-items:stretch">
+<div style="width:560px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<p style="font-size:200px;font-weight:800;line-height:0.9;letter-spacing:-8px;color:#DA291C">117</p>
+<p style="font-size:30px;font-weight:600;color:#F4F3F0">maili dziennie</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<p style="font-size:200px;font-weight:800;line-height:0.9;letter-spacing:-8px;color:#DA291C">153</p>
+<p style="font-size:30px;font-weight:600;color:#F4F3F0">wiadomości w Teams dziennie</p>
+</div>
+<p style="font-size:24px;color:#9A968E">Źródło: Microsoft Work Trend Index 2025</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px;background:#221F1D;border-left:8px solid #DA291C;padding:56px;border-radius:24px">
+<p style="font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#F0645A">› Prompt</p>
+<p style="font-family:'IBM Plex Mono', 'Courier New', monospace;font-size:30px;line-height:1.55;color:#F4F3F0">Streść ten wątek w 5 punktach: co ustalono, co jest otwarte, kto czeka na moją odpowiedź i do kiedy. Potem zaproponuj odpowiedź po polsku, ton uprzejmy i konkretny, maks. 120 słów. <span style="color:#F0645A">Nie obiecuj terminów, których nie ma w wątku.</span></p>
+</div>
+</div>
+<hr style="position:absolute;left:112px;top:960px;width:1696px;border-top:1px solid #34302D">
+<p style="position:absolute;left:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#9A968E">LLM 2: Workshop</p>
+<p style="position:absolute;right:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;text-align:right;color:#9A968E">Akt 03: Zaczarowane dokumenty</p>
+
+</section>
+
+<section id="urlop"  style="background:#F4F3F0;color:#1A1A1A;font-family:'Libre Franklin', Arial, sans-serif;padding:80px 112px 180px;display:flex;flex-direction:column;justify-content:space-between;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#DA291C">Researcher · powrót z urlopu</p>
+<h2 style="font-size:80px;font-weight:800;line-height:1.05;letter-spacing:-2px;color:#1A1A1A">Urlop bez kaca: <span style="color:#DA291C">pierwsza godzina</span> zamiast pierwszego dnia</h2>
+</div>
+<div style="display:flex;gap:16px">
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#990000;padding:32px;border-radius:24px">
+<p style="font-size:72px;font-weight:800;line-height:1;letter-spacing:-3px;color:#E7B9B5">01</p>
+<h3 style="font-size:34px;font-weight:800;color:#F4F3F0">Pożary</h3>
+<p style="font-size:24px;line-height:1.45;color:#F4F3F0">Awarie, eskalacje, terminy do 3 dni</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FAF9F6;border:1px solid #DCD9D2;padding:32px;border-radius:24px">
+<p style="font-size:72px;font-weight:800;line-height:1;letter-spacing:-3px;color:#DA291C">02</p>
+<h3 style="font-size:34px;font-weight:800;color:#1A1A1A">Eisenhower</h3>
+<p style="font-size:24px;line-height:1.45;color:#33322E">Zaplanuj, deleguj albo odłóż</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FAF9F6;border:1px solid #DCD9D2;padding:32px;border-radius:24px">
+<p style="font-size:72px;font-weight:800;line-height:1;letter-spacing:-3px;color:#DA291C">03</p>
+<h3 style="font-size:34px;font-weight:800;color:#1A1A1A">2 minuty</h3>
+<p style="font-size:24px;line-height:1.45;color:#33322E">Gotowe szkice krótkich odpowiedzi</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FAF9F6;border:1px solid #DCD9D2;padding:32px;border-radius:24px">
+<p style="font-size:72px;font-weight:800;line-height:1;letter-spacing:-3px;color:#DA291C">04</p>
+<h3 style="font-size:34px;font-weight:800;color:#1A1A1A">Co się zmieniło</h3>
+<p style="font-size:24px;line-height:1.45;color:#33322E">Decyzje pod Twoją nieobecność</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#161413;padding:32px;border-radius:24px">
+<p style="font-size:72px;font-weight:800;line-height:1;letter-spacing:-3px;color:#F0645A">05</p>
+<h3 style="font-size:34px;font-weight:800;color:#F4F3F0">Zjedz żabę</h3>
+<p style="font-size:24px;line-height:1.45;color:#C9C4BB">Jedna rzecz na pierwsze 90 minut</p>
+</div>
+</div>
+<p style="font-size:28px;line-height:1.4;color:#1A1A1A">Na końcu Copilot podaje, ile wątków przejrzał. <b><span style="color:#DA291C">Sprawdź, czy objął cały okres.</span></b></p>
+<hr style="position:absolute;left:112px;top:960px;width:1696px;border-top:1px solid #DCD9D2">
+<p style="position:absolute;left:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#6E6B64">LLM 2: Workshop</p>
+<p style="position:absolute;right:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;text-align:right;color:#6E6B64">Akt 03: Zaczarowane dokumenty</p>
+
+</section>
+
+
+<section id="umowa"  style="background:#161413;color:#F4F3F0;font-family:'Libre Franklin', Arial, sans-serif;padding:80px 112px 180px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#F0645A">Umowa najmu · skan z aneksami</p>
+<h2 style="font-size:80px;font-weight:800;line-height:1.05;letter-spacing:-2px;color:#F4F3F0">Ctrl+F nie działa na skanie. <span style="color:#DA291C">Copilot tak.</span></h2>
+</div>
+<div style="display:flex;gap:64px;align-items:stretch">
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px;background:#221F1D;border-left:8px solid #DA291C;padding:48px;border-radius:24px">
+<p style="font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#F0645A">› Prompt</p>
+<p style="font-family:'IBM Plex Mono', 'Courier New', monospace;font-size:27px;line-height:1.5;color:#F4F3F0">Znajdź w tej umowie i aneksach zapisy o odpowiedzialności za serwis i naprawy instalacji HVAC w lokalu. <span style="color:#F0645A">Podaj dosłowny cytat, numer strony i paragrafu.</span> Jeśli aneks zmienia zapis z umowy, zaznacz to wprost. Jeśli czegoś nie ma, napisz BRAK.</p>
+</div>
+<div style="width:440px;display:flex;flex-direction:column;justify-content:center;gap:8px">
+<p style="font-size:120px;font-weight:800;line-height:1;letter-spacing:-5px;color:#6E6B64">20 min</p>
+<p style="font-size:28px;color:#9A968E">kartkowania</p>
+<x-shape kind="arrow-down" style="background:#DA291C;width:56px;height:64px"></x-shape>
+<p style="font-size:160px;font-weight:800;line-height:1;letter-spacing:-6px;color:#DA291C">1 min</p>
+<p style="font-size:28px;color:#F4F3F0">+ weryfikacja cytatu</p>
+</div>
+</div>
+<hr style="position:absolute;left:112px;top:960px;width:1696px;border-top:1px solid #34302D">
+<p style="position:absolute;left:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#9A968E">LLM 2: Workshop</p>
+<p style="position:absolute;right:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;text-align:right;color:#9A968E">Akt 03: Zaczarowane dokumenty</p>
+
+</section>
+
+<section id="dv"  style="background:#990000;color:#F4F3F0;font-family:'Libre Franklin', Arial, sans-serif;padding:80px 112px 180px;display:flex;flex-direction:column;justify-content:end;gap:24px">
+<p style="position:absolute;left:860px;top:240px;width:1060px;height:840px;font-size:820px;font-weight:900;line-height:1;letter-spacing:-48px;text-align:right;color:#7A0000">04</p>
+<div style="position:absolute;left:112px;top:72px;width:1696px;display:flex;gap:16px">
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:6px;background:#E7B9B5;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">01</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:6px;background:#E7B9B5;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">02</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:6px;background:#E7B9B5;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">03</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:6px;background:#F4F3F0;border-radius:999px"></div><p style="font-size:24px;font-weight:600;letter-spacing:2px;color:#F4F3F0">04 Vibe coding</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:2px;background:#B24342;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">05</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:2px;background:#B24342;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">06</p></div>
+</div>
+<h2 style="font-size:144px;font-weight:800;line-height:1;letter-spacing:-4px;color:#F4F3F0">Vibe coding</h2>
+<div style="width:120px;height:6px;background:#F4F3F0;border-radius:999px"></div>
+<hr style="position:absolute;left:112px;top:960px;width:1696px;border-top:1px solid #B24342">
+<p style="position:absolute;left:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#E7B9B5">LLM 2: Workshop</p>
+<p style="position:absolute;right:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;text-align:right;color:#E7B9B5">Akt 04: Vibe coding</p>
+
+</section>
+
+<section id="buduje-a"  style="display:flex; flex-direction:column; gap:48px; padding:80px 112px 180px; background:#f4f3f0">
+  <div style="display:flex; flex-direction:column; gap:12px">
+    <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:#da291c">Vibe coding · gra na żywo</p>
+    <h2 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:80px; font-weight:800; line-height:1.05; letter-spacing:-2px; color:#1a1a1a">Ile osób trzeba, żeby zrobić grę?</h2>
+  </div>
+  <div style="display:flex; flex-direction:row; gap:24px; flex:1">
+    <div style="display:flex; flex-direction:column; gap:16px; flex:1; padding:48px; background:#161413; border-top:8px solid #6e6b64; border-radius:24px">
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:#9a968e">1985 · Super Mario Bros.</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:120px; font-weight:900; line-height:1; letter-spacing:-5px; color:#f4f3f0">5 osób</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:30px; line-height:1.45; color:#c9c4bb">ok. 9 miesięcy od planu do premiery</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:30px; line-height:1.45; color:#c9c4bb">poziomy rysowane na papierze w kratkę</p>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:30px; line-height:1.45; color:#c9c4bb">cała gra w 40 KB</p>
+    </div>
+    <div style="display:flex; flex-direction:row; gap:24px; align-items:end; flex:1; padding:48px; background:#990000; border-top:8px solid #f4f3f0; border-radius:24px">
+      <div style="display:flex; flex-direction:column; gap:16px; flex:1; align-self:stretch">
+        <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:#e7b9b5">Dziś · na żywo</p>
+        <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:120px; font-weight:900; line-height:1; letter-spacing:-5px; color:#f4f3f0">1 osoba</p>
+        <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:30px; line-height:1.45; color:#f4f3f0">jeden opis po polsku</p>
+        <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:30px; line-height:1.45; color:#f4f3f0">1,5h claude code</p>
+        <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:30px; line-height:1.45; color:#f4f3f0"><a href="https://deffconie2.github.io/warsztat/runner/">Zagraj w Wroclavia Runner</a></p>
+      </div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 20" shape-rendering="crispEdges" aria-label="Pikselowa żarówka z uśmiechem" style="width:196px; height:280px; flex:0 0 auto"><rect x="4" y="0" width="6" height="1" fill="#1A1A1A"/><rect x="2" y="1" width="2" height="1" fill="#1A1A1A"/><rect x="4" y="1" width="6" height="1" fill="#F5C542"/><rect x="10" y="1" width="2" height="1" fill="#1A1A1A"/><rect x="1" y="2" width="1" height="1" fill="#1A1A1A"/><rect x="2" y="2" width="2" height="1" fill="#F5C542"/><rect x="4" y="2" width="2" height="1" fill="#FFF1B8"/><rect x="6" y="2" width="6" height="1" fill="#F5C542"/><rect x="12" y="2" width="1" height="1" fill="#1A1A1A"/><rect x="1" y="3" width="1" height="1" fill="#1A1A1A"/><rect x="2" y="3" width="1" height="1" fill="#F5C542"/><rect x="3" y="3" width="2" height="1" fill="#FFF1B8"/><rect x="5" y="3" width="7" height="1" fill="#F5C542"/><rect x="12" y="3" width="1" height="1" fill="#1A1A1A"/><rect x="0" y="4" width="1" height="1" fill="#1A1A1A"/><rect x="1" y="4" width="2" height="1" fill="#F5C542"/><rect x="3" y="4" width="1" height="1" fill="#FFF1B8"/><rect x="4" y="4" width="9" height="1" fill="#F5C542"/><rect x="13" y="4" width="1" height="1" fill="#1A1A1A"/><rect x="0" y="5" width="1" height="1" fill="#1A1A1A"/><rect x="1" y="5" width="4" height="1" fill="#F5C542"/><rect x="5" y="5" width="1" height="1" fill="#1A1A1A"/><rect x="6" y="5" width="3" height="1" fill="#F5C542"/><rect x="9" y="5" width="1" height="1" fill="#1A1A1A"/><rect x="10" y="5" width="3" height="1" fill="#F5C542"/><rect x="13" y="5" width="1" height="1" fill="#1A1A1A"/><rect x="0" y="6" width="1" height="1" fill="#1A1A1A"/><rect x="1" y="6" width="4" height="1" fill="#F5C542"/><rect x="5" y="6" width="1" height="1" fill="#1A1A1A"/><rect x="6" y="6" width="3" height="1" fill="#F5C542"/><rect x="9" y="6" width="1" height="1" fill="#1A1A1A"/><rect x="10" y="6" width="3" height="1" fill="#F5C542"/><rect x="13" y="6" width="1" height="1" fill="#1A1A1A"/><rect x="0" y="7" width="1" height="1" fill="#1A1A1A"/><rect x="1" y="7" width="12" height="1" fill="#F5C542"/><rect x="13" y="7" width="1" height="1" fill="#1A1A1A"/><rect x="0" y="8" width="1" height="1" fill="#1A1A1A"/><rect x="1" y="8" width="3" height="1" fill="#F5C542"/><rect x="4" y="8" width="1" height="1" fill="#1A1A1A"/><rect x="5" y="8" width="5" height="1" fill="#F5C542"/><rect x="10" y="8" width="1" height="1" fill="#1A1A1A"/><rect x="11" y="8" width="2" height="1" fill="#F5C542"/><rect x="13" y="8" width="1" height="1" fill="#1A1A1A"/><rect x="1" y="9" width="1" height="1" fill="#1A1A1A"/><rect x="2" y="9" width="3" height="1" fill="#F5C542"/><rect x="5" y="9" width="5" height="1" fill="#1A1A1A"/><rect x="10" y="9" width="2" height="1" fill="#F5C542"/><rect x="12" y="9" width="1" height="1" fill="#1A1A1A"/><rect x="1" y="10" width="1" height="1" fill="#1A1A1A"/><rect x="2" y="10" width="10" height="1" fill="#F5C542"/><rect x="12" y="10" width="1" height="1" fill="#1A1A1A"/><rect x="2" y="11" width="1" height="1" fill="#1A1A1A"/><rect x="3" y="11" width="8" height="1" fill="#F5C542"/><rect x="11" y="11" width="1" height="1" fill="#1A1A1A"/><rect x="3" y="12" width="2" height="1" fill="#1A1A1A"/><rect x="5" y="12" width="4" height="1" fill="#F5C542"/><rect x="9" y="12" width="2" height="1" fill="#1A1A1A"/><rect x="4" y="13" width="1" height="1" fill="#1A1A1A"/><rect x="5" y="13" width="4" height="1" fill="#B9B5AD"/><rect x="9" y="13" width="1" height="1" fill="#1A1A1A"/><rect x="4" y="14" width="1" height="1" fill="#1A1A1A"/><rect x="5" y="14" width="4" height="1" fill="#6E6B64"/><rect x="9" y="14" width="1" height="1" fill="#1A1A1A"/><rect x="4" y="15" width="1" height="1" fill="#1A1A1A"/><rect x="5" y="15" width="4" height="1" fill="#B9B5AD"/><rect x="9" y="15" width="1" height="1" fill="#1A1A1A"/><rect x="4" y="16" width="1" height="1" fill="#1A1A1A"/><rect x="5" y="16" width="4" height="1" fill="#6E6B64"/><rect x="9" y="16" width="1" height="1" fill="#1A1A1A"/><rect x="5" y="17" width="4" height="1" fill="#1A1A1A"/><rect x="4" y="18" width="1" height="1" fill="#1A1A1A"/><rect x="9" y="18" width="1" height="1" fill="#1A1A1A"/><rect x="3" y="19" width="2" height="1" fill="#1A1A1A"/><rect x="9" y="19" width="2" height="1" fill="#1A1A1A"/></svg>
+    </div>
+  </div>
+  <x-shape kind="line" style="position:absolute; top:960px; left:112px; width:1696px; height:1px; border:1px solid #dcd9d2"></x-shape>
+  <p style="position:absolute; bottom:56px; left:112px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-transform:uppercase; color:#6e6b64">LLM 2: Workshop</p>
+  <p style="position:absolute; right:112px; bottom:56px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-align:right; text-transform:uppercase; color:#6e6b64">Akt 04: Vibe coding</p>
+  
+</section>
+
+<section id="dw"  style="background:#990000;color:#F4F3F0;font-family:'Libre Franklin', Arial, sans-serif;padding:80px 112px 180px;display:flex;flex-direction:column;justify-content:end;gap:24px">
+<p style="position:absolute;left:860px;top:240px;width:1060px;height:840px;font-size:820px;font-weight:900;line-height:1;letter-spacing:-48px;text-align:right;color:#7A0000">05</p>
+<div style="position:absolute;left:112px;top:72px;width:1696px;display:flex;gap:16px">
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:6px;background:#E7B9B5;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">01</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:6px;background:#E7B9B5;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">02</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:6px;background:#E7B9B5;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">03</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:6px;background:#E7B9B5;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">04</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:6px;background:#F4F3F0;border-radius:999px"></div><p style="font-size:24px;font-weight:600;letter-spacing:2px;color:#F4F3F0">05 Wyobraźnia</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:2px;background:#B24342;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">06</p></div>
+</div>
+<h2 style="font-size:144px;font-weight:800;line-height:1;letter-spacing:-4px;color:#F4F3F0">Wyobraźnia</h2>
+<div style="width:120px;height:6px;background:#F4F3F0;border-radius:999px"></div>
+<hr style="position:absolute;left:112px;top:960px;width:1696px;border-top:1px solid #B24342">
+<p style="position:absolute;left:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#E7B9B5">LLM 2: Workshop</p>
+<p style="position:absolute;right:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;text-align:right;color:#E7B9B5">Akt 05: Wyobraźnia</p>
+
+</section>
+
+<section id="wilenska"  style="display:flex; flex-direction:column; gap:40px; justify-content:space-between; padding:80px 112px 180px; background:#f4f3f0">
+  <div style="display:flex; flex-direction:column; gap:12px">
+    <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:#da291c">Kampania · Galeria Wileńska · Instagram</p>
+    <h2 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:80px; font-weight:800; line-height:1.05; letter-spacing:-2px; color:#1a1a1a">Z Tobą przez <span style="color:#da291c">cały rok</span></h2>
+  </div>
+  <div style="display:flex; flex-direction:row; gap:24px">
+    <div style="display:flex; flex-direction:column; gap:16px; flex:1; padding:36px; background:#faf9f6; border:1px solid #dcd9d2; border-radius:24px">
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:4px; color:#da291c">01</p>
+      <h3 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:44px; font-weight:800; letter-spacing:-1px; color:#1a1a1a">Pomysł</h3>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:28px; line-height:1.45; color:#33322e">Post o centrum, które działa w każdej porze roku</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:16px; flex:1; padding:36px; background:#faf9f6; border:1px solid #dcd9d2; border-radius:24px">
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:4px; color:#da291c">02</p>
+      <h3 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:44px; font-weight:800; letter-spacing:-1px; color:#1a1a1a">Zdjęcie</h3>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:28px; line-height:1.45; color:#33322e">Grafika Google, zdjęcie galerii ze strony westfield.com</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:16px; flex:1; padding:36px; background:#faf9f6; border:1px solid #dcd9d2; border-radius:24px">
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:4px; color:#da291c">03</p>
+      <h3 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:44px; font-weight:800; letter-spacing:-1px; color:#1a1a1a">Symbol</h3>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:28px; line-height:1.45; color:#33322e">Drzewo przed wejściem: pory roku się zmieniają, galeria zostaje</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:16px; flex:1; padding:36px; background:#161413; border-top:8px solid #da291c; border-radius:24px">
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:4px; color:#f0645a">04</p>
+      <h3 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:44px; font-weight:800; letter-spacing:-1px; color:#f4f3f0">Animacja</h3>
+      <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:28px; line-height:1.45; color:#c9c4bb">Cały rok w pętli</p>
+    </div>
+  </div>
+  <div style="display:flex; flex-direction:row; gap:32px; align-items:center">
+    <div style="width:120px; height:6px; display:flex; flex-direction:column; background:#da291c; border-radius:256px">
+    </div>
+    <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:40px; font-weight:700; letter-spacing:-1px; color:#1a1a1a"><a href="https://deffconie2.github.io/warsztat/wilenska/">Otwórz animację: Cztery pory roku</a></p>
+  </div>
+  <x-shape kind="line" style="position:absolute; top:960px; left:112px; width:1696px; height:1px; border:1px solid #dcd9d2"></x-shape>
+  <p style="position:absolute; bottom:56px; left:112px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-transform:uppercase; color:#6e6b64">LLM 2: Workshop</p>
+  <p style="position:absolute; right:112px; bottom:56px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-align:right; text-transform:uppercase; color:#6e6b64">Akt 05: Wyobraźnia</p>
+  
+</section>
+
+<section id="tablica"  style="display:flex; flex-direction:column; gap:40px; padding:80px 112px 180px; background:#f4f3f0">
+  <div style="display:flex; flex-direction:column; gap:12px">
+    <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:#da291c">Operacje · Wroclavia</p>
+    <h2 style="font-family:'Libre Franklin', Arial, sans-serif; font-size:80px; font-weight:800; line-height:1.05; letter-spacing:-2px; color:#1a1a1a">Odprawa, która <span style="color:#da291c">daje punkty</span></h2>
+  </div>
+  <div style="display:flex; flex-direction:row; gap:48px; align-items:start">
+    <img src="img/tablica.png" alt="Tablica odpraw: kolumny Pilne, Ważne, Bieżące, punkty zespołu na górze" style="width:1200px; height:601px; background:#ffffff; border:1px solid #dcd9d2; border-radius:16px; object-fit:contain; box-shadow:0 24px 60px #1a1a1a26">
+    <div style="display:flex; flex-direction:column; gap:28px; flex:1">
+      <div style="display:flex; flex-direction:column; gap:8px; padding:20px 0 0; border-top:1px solid #dcd9d2">
+        <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:4px; color:#da291c">01 · TRZY KOLUMNY</p>
+        <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:28px; line-height:1.4; color:#1a1a1a">Pilne, Ważne, Bieżące. Zadanie z odprawy ma właściciela i termin.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; padding:20px 0 0; border-top:1px solid #dcd9d2">
+        <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:4px; color:#da291c">02 · PUNKTY</p>
+        <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:28px; line-height:1.4; color:#1a1a1a">Za dodanie i zamknięcie zadania. Poziomy i MVP tygodnia.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; padding:20px 0 0; border-top:1px solid #dcd9d2">
+        <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:4px; color:#da291c">03 · FAJERWERKI</p>
+        <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:28px; line-height:1.4; color:#1a1a1a">„Odprawa odbyta” zamyka spotkanie z efektem.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; padding:20px 24px; background:#da291c; border-radius:16px">
+        <p style="font-family:'Libre Franklin', Arial, sans-serif; font-size:28px; font-weight:700; line-height:1.3; color:#ffffff"><a href="https://deffconie2.github.io/tablica-odpraw-wroclavia/"><span style="color:#ffffff">› Otwórz tablicę odpraw</span></a></p>
+      </div>
+    </div>
+  </div>
+  <x-shape kind="line" style="position:absolute; top:960px; left:112px; width:1696px; height:1px; border:1px solid #dcd9d2"></x-shape>
+  <p style="position:absolute; bottom:56px; left:112px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-transform:uppercase; color:#6e6b64">LLM 2: Workshop</p>
+  <p style="position:absolute; right:112px; bottom:56px; width:800px; font-family:'Libre Franklin', Arial, sans-serif; font-size:24px; letter-spacing:2px; text-align:right; text-transform:uppercase; color:#6e6b64">Akt 05: Wyobraźnia</p>
+  
+</section>
+
+<section id="mieszkanie"  style="background:#161413;color:#F4F3F0;font-family:'Libre Franklin', Arial, sans-serif;padding:80px 112px 180px;display:flex;flex-direction:column;justify-content:space-between;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#F0645A">Wyobraźnia · Prywatnie · 1/2</p>
+<h2 style="font-size:80px;font-weight:800;line-height:1.05;letter-spacing:-2px;color:#F4F3F0">Mieszkanie w 3D <span style="color:#DA291C">zamiast architekta</span></h2>
+</div>
+<p style="font-size:40px;line-height:1.35;color:#C9C4BB">Wracasz do mieszkania po półtora roku. Życie się zmieniło: trzeba przemeblować i zrobić mini remont.</p>
+<div style="display:flex;gap:20px;align-items:center">
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#221F1D;padding:36px;border-radius:24px">
+<p style="font-size:24px;font-weight:600;letter-spacing:4px;color:#F0645A">01 · ZDJĘCIA</p>
+<p style="font-size:28px;line-height:1.45;color:#F4F3F0">Pokój i salon ze zdjęć z odbioru mieszkania</p>
+</div>
+<x-shape kind="arrow-right" style="background:#DA291C;width:64px;height:40px"></x-shape>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#221F1D;padding:36px;border-radius:24px">
+<p style="font-size:24px;font-weight:600;letter-spacing:4px;color:#F0645A">02 · MODEL 3D</p>
+<p style="font-size:28px;line-height:1.45;color:#F4F3F0">Ten sam pokój jako model, który można obracać</p>
+</div>
+<x-shape kind="arrow-right" style="background:#DA291C;width:64px;height:40px"></x-shape>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#990000;padding:36px;border-radius:24px">
+<p style="font-size:24px;font-weight:600;letter-spacing:4px;color:#E7B9B5">03 · SPACER</p>
+<p style="font-size:28px;line-height:1.45;color:#F4F3F0">Przejście do salonu: jak wygląda po zmianach</p>
+</div>
+</div>
+<div style="display:flex;gap:64px;align-items:center">
+<p style="font-size:40px;font-weight:700;letter-spacing:-1px;color:#F4F3F0"><a href="https://deffconie2.github.io/warsztat/mieszkanie-zdjecia/">1. Zdjęcia i rzut</a></p>
+<p style="font-size:40px;font-weight:700;letter-spacing:-1px;color:#F4F3F0"><a href="https://deffconie2.github.io/warsztat/mieszkanie/">2. Mieszkanie 3D</a></p>
+</div>
+<hr style="position:absolute;left:112px;top:960px;width:1696px;border-top:1px solid #34302D">
+<p style="position:absolute;left:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#9A968E">LLM 2: Workshop</p>
+<p style="position:absolute;right:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;text-align:right;color:#9A968E">Akt 05: Wyobraźnia</p>
+
+</section>
+
+<section id="drzewo"  style="background:#F4F3F0;color:#1A1A1A;font-family:'Libre Franklin', Arial, sans-serif;padding:80px 112px 180px;display:flex;flex-direction:column;justify-content:space-between;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#DA291C">Wyobraźnia · Prywatnie</p>
+<h2 style="font-size:80px;font-weight:800;line-height:1.05;letter-spacing:-2px;color:#1A1A1A">Drzewo genealogiczne</h2>
+</div>
+<div style="display:flex;gap:40px">
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;border-top:6px solid #1A1A1A;padding-top:24px">
+<p style="font-size:128px;font-weight:800;line-height:1;letter-spacing:-5px;color:#DA291C">8</p>
+<p style="font-size:32px;font-weight:600;color:#1A1A1A">pokoleń wstecz</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;border-top:6px solid #1A1A1A;padding-top:24px">
+<p style="font-size:128px;font-weight:800;line-height:1;letter-spacing:-5px;color:#DA291C">55</p>
+<p style="font-size:32px;font-weight:600;color:#1A1A1A">przodków</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;border-top:6px solid #1A1A1A;padding-top:24px">
+<p style="font-size:128px;font-weight:800;line-height:1;letter-spacing:-5px;color:#DA291C">97</p>
+<p style="font-size:32px;font-weight:600;color:#1A1A1A">ich rodzeństwa</p>
+</div>
+</div>
+<table style="font-size:28px;color:#1A1A1A">
+<tr><th style="width:30%;text-align:left">Krok</th><th style="width:70%;text-align:left">Co robi AI</th></tr>
+<tr><td>Start</td><td>Mówi, jak zacząć i co zebrać od rodziny, najlepiej do pradziadka</td></tr>
+<tr><td>Przed 1900 r.</td><td>Prowadzi do Geneteki: księgi parafialne po parafii, latach i nazwiskach</td></tr>
+<tr><td>Akty</td><td>Czyta odręczne skany po łacinie, rosyjsku i polsku</td></tr>
+<tr><td>Historia</td><td>Mapa przodków i opisy dziejów miejscowości</td></tr>
+</table>
+<p style="font-size:32px;font-weight:700;color:#1A1A1A"><a href="https://deffconie2.github.io/warsztat/drzewo/">Otwórz: Drzewo genealogiczne</a></p>
+<hr style="position:absolute;left:112px;top:960px;width:1696px;border-top:1px solid #DCD9D2">
+<p style="position:absolute;left:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#6E6B64">LLM 2: Workshop</p>
+<p style="position:absolute;right:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;text-align:right;color:#6E6B64">Akt 05: Wyobraźnia</p>
+
+</section>
+
+<section id="d3"  style="background:#990000;color:#F4F3F0;font-family:'Libre Franklin', Arial, sans-serif;padding:80px 112px 180px;display:flex;flex-direction:column;justify-content:end;gap:24px">
+<p style="position:absolute;left:860px;top:240px;width:1060px;height:840px;font-size:820px;font-weight:900;line-height:1;letter-spacing:-48px;text-align:right;color:#7A0000">06</p>
+<div style="position:absolute;left:112px;top:72px;width:1696px;display:flex;gap:16px">
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:6px;background:#E7B9B5;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">01</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:6px;background:#E7B9B5;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">02</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:6px;background:#E7B9B5;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">03</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:6px;background:#E7B9B5;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">04</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:6px;background:#E7B9B5;border-radius:999px"></div><p style="font-size:24px;letter-spacing:2px;color:#E7B9B5">05</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="height:6px;background:#F4F3F0;border-radius:999px"></div><p style="font-size:24px;font-weight:600;letter-spacing:2px;color:#F4F3F0">06 Co nadchodzi</p></div>
+</div>
+<h2 style="font-size:144px;font-weight:800;line-height:1;letter-spacing:-4px;color:#F4F3F0">Agenci</h2>
+<div style="width:120px;height:6px;background:#F4F3F0;border-radius:999px"></div>
+<hr style="position:absolute;left:112px;top:960px;width:1696px;border-top:1px solid #B24342">
+<p style="position:absolute;left:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#E7B9B5">LLM 2: Workshop</p>
+<p style="position:absolute;right:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;text-align:right;color:#E7B9B5">Akt 06: Co nadchodzi</p>
+
+</section>
+
+<section id="agent"  style="background:#161413;color:#F4F3F0;font-family:'Libre Franklin', Arial, sans-serif;padding:80px 112px 180px;display:flex;flex-direction:column;justify-content:space-between;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#F0645A">Co szykujemy dla centrów</p>
+<h2 style="font-size:80px;font-weight:800;line-height:1.05;letter-spacing:-2px;color:#F4F3F0">Agent kryzysowy: procedura dostępna <span style="color:#DA291C">o 3 w nocy</span></h2>
+</div>
+<div style="display:flex;gap:20px;align-items:center">
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#221F1D;padding:36px;border-radius:24px">
+<p style="font-size:24px;font-weight:600;letter-spacing:4px;color:#F0645A">01 · ŹRÓDŁA</p>
+<p style="font-size:28px;line-height:1.45;color:#F4F3F0">Regulaminy, procedury i szkolenia każdego centrum oraz dane z MyData</p>
+</div>
+<x-shape kind="arrow-right" style="background:#DA291C;width:64px;height:40px"></x-shape>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#221F1D;padding:36px;border-radius:24px">
+<p style="font-size:24px;font-weight:600;letter-spacing:4px;color:#F0645A">02 · PYTANIE</p>
+<p style="font-size:28px;line-height:1.45;color:#F4F3F0">Agent zaczyna od „Które centrum?”, bo procedury się różnią</p>
+</div>
+<x-shape kind="arrow-right" style="background:#DA291C;width:64px;height:40px"></x-shape>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#990000;padding:36px;border-radius:24px">
+<p style="font-size:24px;font-weight:600;letter-spacing:4px;color:#E7B9B5">03 · ODPOWIEDŹ</p>
+<p style="font-size:28px;line-height:1.45;color:#F4F3F0">Kroki z procedury, z cytatem i źródłem</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;border-top:1px solid #34302D;padding-top:32px">
+<p style="font-size:56px;font-weight:800;line-height:1.1;letter-spacing:-2px;color:#F4F3F0">AI nie posprząta bałaganu, tylko go zacytuje.</p>
+<p style="font-size:32px;font-weight:600;color:#F0645A">Najpierw jedna wersja prawdy, potem agent.</p>
+</div>
+<hr style="position:absolute;left:112px;top:960px;width:1696px;border-top:1px solid #34302D">
+<p style="position:absolute;left:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#9A968E">LLM 2: Workshop</p>
+<p style="position:absolute;right:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;text-align:right;color:#9A968E">Akt 06: Co nadchodzi</p>
+
+</section>
+
+<section id="pytania"  style="background:#990000;color:#F4F3F0;font-family:'Libre Franklin', Arial, sans-serif;padding:80px 112px 180px;display:flex;flex-direction:column;justify-content:end;gap:32px">
+<p style="position:absolute;left:760px;top:40px;width:1160px;height:900px;font-size:900px;font-weight:900;line-height:1;letter-spacing:-40px;text-align:right;color:#7A0000">?</p>
+<p style="font-size:24px;font-weight:600;letter-spacing:6px;text-transform:uppercase;color:#E7B9B5">Dziękuję</p>
+<h2 style="font-size:200px;font-weight:800;line-height:0.95;letter-spacing:-6px;color:#F4F3F0">Pytania</h2>
+<div style="display:flex;gap:32px;align-items:center">
+<div style="width:120px;height:6px;background:#F4F3F0;border-radius:999px"></div>
+<p style="font-size:36px;font-weight:500;line-height:1.35;color:#F4F3F0">Ściąga z promptami: link na czacie spotkania</p>
+</div>
+<hr style="position:absolute;left:112px;top:960px;width:1696px;border-top:1px solid #B24342">
+<p style="position:absolute;left:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#E7B9B5">LLM 2: Workshop</p>
+<p style="position:absolute;right:112px;bottom:56px;width:800px;font-size:24px;letter-spacing:2px;text-transform:uppercase;text-align:right;color:#E7B9B5">Dziękuję</p>
+
+</section>
+
+</div><div id="num"></div>
+<script>
+const S=[...document.querySelectorAll('#deck>section')],D=document.getElementById('deck'),N=document.getElementById('num');
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);D.style.transform=`scale(${k}) translate(-50%,-50%)`;D.style.transformOrigin='0 0';D.style.left='50%';D.style.top='50%';}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));N.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));}
+addEventListener('resize',fit);
+addEventListener('hashchange',()=>{const n=(parseInt(location.hash.slice(1))||1)-1;if(n!==i)show(n);});
+addEventListener('keydown',e=>{const k=e.key;
+ if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();show(i+1);}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();show(i-1);}
+ else if(k==='Home')show(0);else if(k==='End')show(S.length-1);
+ else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}});
+addEventListener('click',e=>{if(e.target.closest('a'))return;(e.clientX>innerWidth/3?show(i+1):show(i-1));});
+fit();show(i);
+</script></body></html>
