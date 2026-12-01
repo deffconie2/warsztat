@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mieszkanie — rzut i zdjęcia</title>
+<style>
+html,body{margin:0;height:100%;background:#161413;color:#F4F3F0;font-family:system-ui,Segoe UI,Arial,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0 0 72px 0;display:flex;align-items:center;justify-content:center}
+#stage img{max-width:100%;max-height:100%;object-fit:contain;background:#fff}
+#bar{position:fixed;left:0;right:0;bottom:0;height:72px;display:flex;align-items:center;justify-content:center;gap:24px;background:#221F1D}
+#bar span{min-width:220px;text-align:center;font-size:20px}
+button,a.btn{background:#DA291C;color:#fff;border:0;border-radius:10px;font-size:22px;padding:10px 20px;cursor:pointer;text-decoration:none}
+a.btn{position:fixed;top:16px;left:16px;z-index:2;font-size:18px;padding:8px 14px;opacity:.85}
+.nav{position:fixed;top:0;bottom:72px;width:18%;cursor:pointer;z-index:1}
+#prev{left:0}#next{right:0}
+</style></head><body>
+<a class="btn" href="../mieszkanie/">› Mieszkanie 3D</a>
+<div id="stage"><img id="img" alt=""></div>
+<div class="nav" id="prev"></div><div class="nav" id="next"></div>
+<div id="bar"><button id="b1" aria-label="Poprzednie">←</button><span id="cap"></span><button id="b2" aria-label="Następne">→</button></div>
+<script>
+const S=[["01-rzut.jpg","Rzut"],["02-salon.jpg","Salon"],["03-jadalnia.jpg","Jadalnia"],["04-balkon.jpg","Balkon"],["05-balkon-polki.jpg","Balkon — półki"]];
+let i=0;const img=document.getElementById('img'),cap=document.getElementById('cap');
+S.forEach(s=>{const p=new Image();p.src=s[0];});
+function show(n){i=(n+S.length)%S.length;img.src=S[i][0];img.alt=S[i][1];cap.textContent=(i+1)+" / "+S.length+" · "+S[i][1];}
+document.getElementById('b1').onclick=document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('b2').onclick=document.getElementById('next').onclick=()=>show(i+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowLeft'||e.key==='PageUp')show(i-1);});
+show(0);
+</script></body></html>
